@@ -10,11 +10,18 @@ from . import __version__, net
 from .loop import run
 
 
+class OfflineBackend(net.SearchBackend):
+    """A backend that never touches the network. ``--offline`` must not raise when the vault is empty."""
+
+    def search(self, query, limit=10):
+        return []
+
+
 def _cmd_research(args):
     backend = None
     fetcher = net.fetch
     if args.offline:
-        backend = net.SearchBackend()
+        backend = OfflineBackend()
         fetcher = lambda url: {"url": url, "ok": False, "status": None,
                                "error": "offline", "text": "", "title": "", "bytes": 0}
     elif args.insecure:
