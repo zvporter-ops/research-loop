@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-loop"
+version = "0.1.0"
+description = "Bounded vault-first research: search, fetch, sanitise, file, index."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Zachary Porter"}]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Text Processing :: Markup",
+]
+
+[project.scripts]
+research-loop = "research_loop.cli:main"
+
+[tool.setuptools]
+packages = ["research_loop"]
